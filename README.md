@@ -1,5 +1,10 @@
 # LaTeX Resume Templates
 
+[![Compiles with pdfLaTeX](https://img.shields.io/badge/compiles_with-pdfLaTeX-1f3a5f?logo=latex&logoColor=white)](#on-your-computer)
+[![Opens in Overleaf](https://img.shields.io/badge/opens_in-Overleaf-47A141?logo=overleaf&logoColor=white)](#on-overleaf-no-install)
+[![Three one-page templates](https://img.shields.io/badge/templates-3,_one_page_each-1f3a5f)](templates)
+[![MIT licence](https://img.shields.io/github/license/rushhiii/Latex-Resume-Template?color=1f3a5f)](LICENSE)
+
 Three one-page LaTeX resume templates for software and CS roles. They're all single-column, pass ATS parsing, and compile with pdfLaTeX, so they work on Overleaf's free plan with no setup.
 
 | Classic | Compact | Modern |
@@ -77,6 +82,10 @@ Each template uses `glyphtounicode` and `\pdfgentounicode=1`, so the text in the
 - [Matty's Resume](https://www.overleaf.com/latex/templates/mattys-resume/hsfvwkkqxyfy): Jake's alternative for students
 - [First-year CS Resume](https://www.overleaf.com/latex/templates/first-year-resume-template-for-cs/sdmvdsgzxpwy): for little or no experience, based on ModernCV
 - [All resume templates on Overleaf](https://www.overleaf.com/latex/templates?q=resume)
+
+## Contributing
+
+Fixes and new templates are welcome: see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Credits and license
 
