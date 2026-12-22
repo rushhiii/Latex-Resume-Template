@@ -1,1 +1,19 @@
+# LaTeX build output
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.pdf
+
+# Local scratch
 temp/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/

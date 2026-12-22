@@ -1,0 +1,184 @@
+%------------------------------------------------------------------------------
+% Classic resume
+%   The familiar single-column CS layout: centred name, small-caps section
+%   rules, two-line entry headings. Compiles with pdfLaTeX (Overleaf default).
+%
+%   Based on Jake Gutierrez's resume (github.com/jakegut/resume), which was
+%   based on Sourabh Bajaj's (github.com/sb2nov/resume). MIT License.
+%------------------------------------------------------------------------------
+
+\documentclass[letterpaper,11pt]{article}
+% For A4 paper, change `letterpaper` to `a4paper` above and in \geometry below.
+
+%----------PACKAGES------------------------------------------------------------
+\usepackage[letterpaper, margin=0.5in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}          % Computer Modern, with proper copy-paste text
+\usepackage[english]{babel}
+\usepackage{microtype}        % subtle kerning and spacing
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fontawesome5}     % icons: \faPhone, \faEnvelope, \faGithub, ...
+\usepackage[hidelinks]{hyperref}
+
+%----------FONT OPTIONS (pick one, or keep Computer Modern)--------------------
+% \usepackage{XCharter}                   % serif, warm and readable
+% \usepackage[default]{sourcesanspro}     % sans
+% \usepackage[sfdefault]{FiraSans}        % sans
+% \usepackage[sfdefault]{roboto}          % sans
+
+%----------ATS: make the PDF text machine-readable-----------------------------
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%----------DOCUMENT INFO (shows in PDF viewers and applicant systems)----------
+\hypersetup{
+  pdftitle  = {Your Name - Resume},
+  pdfauthor = {Your Name},
+}
+
+%----------LAYOUT--------------------------------------------------------------
+\pagestyle{empty}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+\titleformat{\section}
+  {\scshape\large\raggedright}{}{0em}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+%----------COMMANDS------------------------------------------------------------
+% Lists
+\newcommand{\resumeSubHeadingListStart}{%
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt, topsep=0pt, parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=0.3in, labelsep=0.5em, itemsep=0pt, topsep=1pt,
+                  parsep=0.5pt, label={\textbullet}]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+% One bullet point
+\newcommand{\resumeItem}[1]{\item #1}
+
+% Entry heading: {Title}{Right top}{Subtitle}{Right bottom}
+\newcommand{\resumeSubheading}[4]{%
+  \item
+  \begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}}
+
+% Second role at the same organisation: {Title}{Dates}
+\newcommand{\resumeSubSubheading}[2]{%
+  \item
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textit{\small #1} & \textit{\small #2} \\
+  \end{tabular*}}
+
+% Project heading: {Name and stack}{Dates or link}
+\newcommand{\resumeProjectHeading}[2]{%
+  \item
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \small #1 & \small #2 \\
+  \end{tabular*}}
+
+% Separator for headings and contact lines
+\newcommand{\sep}{\enspace\textbar\enspace}
+
+%==============================================================================
+\begin{document}
+
+%----------HEADING-------------------------------------------------------------
+\begin{center}
+  {\Huge\scshape Your Name} \\[5pt]
+  \small
+  \faPhone\ \href{tel:+15555550123}{(555) 555-0123} \quad
+  \faEnvelope\ \href{mailto:you@example.com}{\underline{you@example.com}} \quad
+  \faLinkedin\ \href{https://linkedin.com/in/yourname}{\underline{linkedin.com/in/yourname}} \quad
+  \faGithub\ \href{https://github.com/yourname}{\underline{github.com/yourname}}
+  % \quad \faGlobe\ \href{https://yourname.dev}{\underline{yourname.dev}}
+\end{center}
+
+%----------EDUCATION-----------------------------------------------------------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {State University}{City, ST}
+    {Bachelor of Science in Computer Science, Minor in Mathematics}{Sep. 2022 -- May 2026}
+  \resumeSubheading
+    {Community College}{City, ST}
+    {Associate of Science, Computer Science}{Sep. 2020 -- May 2022}
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------------------------------------------------------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Software Engineering Intern}{May 2025 -- Aug. 2025}
+    {Company Name}{City, ST}
+    \resumeItemListStart
+      \resumeItem{Built a FastAPI service that replaced a nightly batch job, cutting report time from 40 minutes to 3}
+      \resumeItem{Added contract tests to 12 internal endpoints, catching 9 breaking changes before release}
+      \resumeItem{Wrote the on-call runbook for the service; median time to resolve incidents fell by a third}
+    \resumeItemListEnd
+
+  % Two roles at one employer:
+  % \resumeSubheading
+  %   {Company Name}{City, ST}
+  %   {Software Engineer II}{Jan. 2024 -- Present}
+  % \resumeSubSubheading
+  %   {Software Engineer I}{Jun. 2022 -- Dec. 2023}
+
+  \resumeSubheading
+    {Undergraduate Research Assistant}{Jan. 2024 -- Present}
+    {University Lab Name}{City, ST}
+    \resumeItemListStart
+      \resumeItem{Developed a React and D3 dashboard that visualises collaboration in 300+ student Git repositories}
+      \resumeItem{Containerised the analysis pipeline with Docker, so new students set it up in minutes rather than a day}
+      \resumeItem{Co-authored a 6-page workshop paper on measuring teamwork from commit history}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {IT Support Technician}{Sep. 2022 -- Dec. 2023}
+    {University IT Services}{City, ST}
+    \resumeItemListStart
+      \resumeItem{Resolved 25+ hardware, network and account tickets a week for students and staff}
+      \resumeItem{Scripted lab machine imaging in PowerShell, reducing setup time per machine from 2 hours to 20 minutes}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS------------------------------------------------------------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Gitlytics}\sep\emph{Python, Flask, React, PostgreSQL, Docker}}{\href{https://github.com/yourname/gitlytics}{\underline{github.com/yourname/gitlytics}}}
+    \resumeItemListStart
+      \resumeItem{Full-stack app that turns a team's GitHub history into contribution and review charts}
+      \resumeItem{Implemented GitHub OAuth and background sync with Celery and Redis}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Trailhead}\sep\emph{TypeScript, Next.js, Mapbox}}{Jan. 2025 -- Mar. 2025}
+    \resumeItemListStart
+      \resumeItem{Hiking route planner with offline maps; 1.2K monthly users after a post on a local forum}
+      \resumeItem{Cut first-load JavaScript by 45\% with route-level code splitting and image optimisation}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------SKILLS--------------------------------------------------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, itemsep=0pt, parsep=0pt]\small
+  \item \textbf{Languages}: Python, TypeScript, Java, C++, SQL, HTML/CSS
+  \item \textbf{Frameworks}: React, Next.js, Node.js, FastAPI, Flask, JUnit
+  \item \textbf{Tools}: Git, Docker, GitHub Actions, PostgreSQL, Redis, Linux, AWS
+\end{itemize}
+
+\end{document}

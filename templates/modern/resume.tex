@@ -1,0 +1,182 @@
+%------------------------------------------------------------------------------
+% Modern resume
+%   XCharter serif, a left-aligned header, letterspaced small-caps section
+%   labels in one accent colour, and muted dates. Still single-column and
+%   ATS-friendly. Compiles with pdfLaTeX (Overleaf default).
+%
+%   Entry commands share their names with the classic template, so content
+%   can be moved between the two. MIT License.
+%------------------------------------------------------------------------------
+
+\documentclass[letterpaper,11pt]{article}
+% For A4 paper, change `letterpaper` to `a4paper` above and in \geometry below.
+
+%----------PACKAGES------------------------------------------------------------
+\usepackage[letterpaper, margin=0.6in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{XCharter}          % Charter, extended: small caps, true italics
+\usepackage[letterspace=100]{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+%----------ATS: make the PDF text machine-readable-----------------------------
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle  = {Your Name - Resume},
+  pdfauthor = {Your Name},
+}
+
+%----------COLOURS (change the accent to taste; black works too)---------------
+\definecolor{ink}{HTML}{1C1A17}      % body text, a warm near-black
+\definecolor{muted}{HTML}{5F5A52}    % dates and locations
+\definecolor{accent}{HTML}{9A3B1F}   % section labels, links: brick
+\definecolor{rule}{HTML}{D9D3C9}     % hairlines
+\color{ink}
+
+%----------LAYOUT--------------------------------------------------------------
+\pagestyle{empty}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+\linespread{1.04}
+
+% Section label: letterspaced small caps over a hairline
+\titleformat{\section}
+  {\color{accent}\normalsize\scshape}{}{0em}{\textls[120]}
+  [{\vspace{-2pt}\color{rule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+%----------COMMANDS------------------------------------------------------------
+\newcommand{\resumeSubHeadingListStart}{%
+  \begin{itemize}[leftmargin=0pt, label={}, itemsep=5pt, topsep=0pt, parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=1.1em, labelsep=0.5em, itemsep=1pt, topsep=2pt,
+                  parsep=0pt, label={\color{muted}\textbullet}]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+\newcommand{\resumeItem}[1]{\item #1}
+
+% Muted text for dates and places
+\newcommand{\meta}[1]{{\color{muted}#1}}
+
+% Entry heading: {Role or degree}{Dates}{Organisation}{Location}
+\newcommand{\resumeSubheading}[4]{%
+  \item
+  \begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \meta{\small #2} \\
+    \textit{#3} & \meta{\small #4} \\
+  \end{tabular*}}
+
+% Another role at the same organisation: {Role}{Dates}
+\newcommand{\resumeSubSubheading}[2]{%
+  \item
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \meta{\small #2} \\
+  \end{tabular*}}
+
+% Project heading: {Name}{Stack}{Link text}{URL}
+\newcommand{\resumeProjectHeading}[4]{%
+  \item
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1}\enspace\meta{\small #2} & \href{#4}{\color{accent}\small #3} \\
+  \end{tabular*}}
+
+% Header contact item: {icon}{text}{URL}
+\newcommand{\contact}[3]{\mbox{{\color{muted}\small #1}\,\href{#3}{#2}}}
+\newcommand{\dotsep}{\enspace{\color{rule}\textbullet}\enspace}
+
+%==============================================================================
+\begin{document}
+
+%----------HEADING-------------------------------------------------------------
+{\fontsize{24}{28}\selectfont Your Name}\\[2pt]
+{\color{muted}Software Engineer \dotsep City, Province \dotsep \href{https://yourname.dev}{yourname.dev}}\\[5pt]
+{\small
+  \contact{\faEnvelope[regular]}{you@example.com}{mailto:you@example.com}\dotsep
+  \contact{\faPhone}{(555) 555-0123}{tel:+15555550123}\dotsep
+  \contact{\faGithub}{github.com/yourname}{https://github.com/yourname}\dotsep
+  \contact{\faLinkedin}{linkedin.com/in/yourname}{https://linkedin.com/in/yourname}}
+  % Room for one more on this line if you drop another:
+  % \dotsep\contact{\faGlobe}{yourname.dev}{https://yourname.dev}
+
+%----------SUMMARY (optional; two lines at most)-------------------------------
+\section{Profile}
+Backend-leaning engineer who likes small, well-tested services and the tooling
+around them. Three internships across payments, data and developer platforms.
+
+%----------EXPERIENCE----------------------------------------------------------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Software Engineering Intern}{May 2025 -- Aug. 2025}
+    {Company Name}{City, Province}
+    \resumeItemListStart
+      \resumeItem{Built an idempotent webhook processor in Go that handles 2M payment events a day with no duplicate charges}
+      \resumeItem{Cut CI time from 22 to 8 minutes by caching dependencies and splitting tests across runners}
+      \resumeItem{Wrote the design doc and rollout plan for retiring a legacy queue; adopted by two other teams}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Data Engineering Intern}{Sep. 2024 -- Dec. 2024}
+    {Company Name}{City, Province}
+    \resumeItemListStart
+      \resumeItem{Replaced hand-run SQL reports with a dbt and Airflow pipeline, freeing 6 analyst hours a week}
+      \resumeItem{Added data quality checks that caught a silent currency bug affecting 3\% of revenue figures}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Developer Tools Intern}{May 2024 -- Aug. 2024}
+    {Company Name}{Remote}
+    \resumeItemListStart
+      \resumeItem{Shipped a CLI that scaffolds new services with logging, metrics and CI already wired in}
+      \resumeItem{Used by 40 engineers within a month; new-service setup went from two days to one hour}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS------------------------------------------------------------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {Ledgerline}{Go, PostgreSQL, htmx}{github.com/yourname/ledgerline}{https://github.com/yourname/ledgerline}
+    \resumeItemListStart
+      \resumeItem{Double-entry bookkeeping app for small clubs; property-based tests guarantee every ledger balances}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {Fieldnotes}{TypeScript, React Native, SQLite}{yourname.dev/fieldnotes}{https://yourname.dev/fieldnotes}
+    \resumeItemListStart
+      \resumeItem{Offline-first notebook for birdwatchers with photo tagging; 3K installs, 4.7 rating}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------EDUCATION-----------------------------------------------------------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {B.Sc. Computer Science, Co-op}{Sep. 2022 -- Apr. 2026}
+    {University Name}{City, Province}
+\resumeSubHeadingListEnd
+
+%----------SKILLS--------------------------------------------------------------
+\section{Skills}
+\begin{tabular}{@{}l@{\hspace{1.5em}}l@{}}
+  \meta{Languages} & Go, Python, TypeScript, SQL, Java, Bash \\[1pt]
+  \meta{Systems}   & PostgreSQL, Redis, Kafka, Docker, Kubernetes, Linux \\[1pt]
+  \meta{Practice}  & Testing, CI/CD, observability, design docs, code review \\
+\end{tabular}
+
+\end{document}
