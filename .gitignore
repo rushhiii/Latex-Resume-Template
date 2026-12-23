@@ -9,6 +9,7 @@
 *.toc
 *.xdv
 *.pdf
+!resume/resume.pdf
 
 # Local scratch
 temp/

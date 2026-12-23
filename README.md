@@ -19,6 +19,8 @@ Three one-page LaTeX resume templates for software and CS roles. They're all sin
 
 The example content is fictional. Each bullet shows a pattern worth copying: an action verb, what you built, and a number that shows the result.
 
+For one in real use, see [my own resume](resume/resume.pdf), which has the same Jake's Resume base as Classic ([source](resume/resume.tex)).
+
 ## Use it
 
 ### On Overleaf (no install)

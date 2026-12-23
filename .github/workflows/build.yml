@@ -3,9 +3,9 @@ name: Build resumes
 on:
   push:
     branches: [main]
-    paths: ["templates/**", ".github/workflows/build.yml"]
+    paths: ["templates/**", "resume/**", ".github/workflows/build.yml"]
   pull_request:
-    paths: ["templates/**", ".github/workflows/build.yml"]
+    paths: ["templates/**", "resume/**", ".github/workflows/build.yml"]
   workflow_dispatch:
 
 jobs:
@@ -17,13 +17,15 @@ jobs:
       - name: Compile templates
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: templates/*/resume.tex
+          root_file: |
+            templates/*/resume.tex
+            resume/resume.tex
           work_in_root_file_dir: true
 
       - name: Check each resume is one page
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          for pdf in templates/*/resume.pdf; do
+          for pdf in templates/*/resume.pdf resume/resume.pdf; do
             pages=$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')
             echo "$pdf: $pages page(s)"
             [ "$pages" -eq 1 ] || { echo "::error file=$pdf::expected 1 page, got $pages"; exit 1; }

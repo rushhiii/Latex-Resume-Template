@@ -1,0 +1,195 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{accsupp}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+\hypersetup{pdftitle={Tirth Patel - Resume}, pdfauthor={Tirth Patel}}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-0.4in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Keep 1.001: the slight overhang forces the line break the \vspace{-13pt} between projects relies on
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% o with a macron that copies out of the PDF as one character
+\newcommand{\omacron}{\BeginAccSupp{method=hex,unicode,ActualText=014D}\={o}\EndAccSupp{}}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}\addtolength{\leftskip}{3pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING (public copy: no phone number or home address)----------
+\begin{center}
+    {\huge \scshape Tirth Patel} \\[4pt]
+    {\small Toronto, ON} \\[4pt]
+    \href{mailto:rushiofficial1205@gmail.com}{\small \faEnvelope\ \underline{rushiofficial1205@gmail.com}} ~
+    \href{https://www.linkedin.com/in/rushhiii}{\small \faLinkedin\ \underline{linkedin.com/in/rushhiii}} ~
+    \href{https://github.com/rushhiii}{\small \faGithub\ \underline{github.com/rushhiii}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item
+    Third-year Computer Science (Co-op) student who builds and maintains open-source web tools and iOS widgets, mostly in TypeScript, JavaScript and Python. Looking for a software co-op or entry-level role.
+    }
+\end{itemize}
+\vspace{-16pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+        {Toronto Metropolitan University}{Toronto, ON}
+        {Bachelor of Science in Computer Science, Co-op}{Sep 2024 -- Apr 2029 (expected)}
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item
+    \textbf{Languages:} JavaScript, TypeScript, Python, Java, C, C++, SQL (MySQL), HTML, CSS, Bash \\
+    \textbf{Frameworks \& Libraries:} React, Next.js, Node.js, Tailwind CSS, Flask \\
+    \textbf{Tools \& Platforms:} Git, GitHub Actions, Docker, Postman, Linux, Vercel, Netlify, Figma \\
+    \textbf{Practices:} REST \& GraphQL APIs, responsive \& accessible design, technical writing
+    }
+\end{itemize}
+\vspace{-16pt}
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+        {\textbf{Scriptable iOS Widgets} $|$ \href{https://scriptablehub.vercel.app}{\emph{Website}} $|$ \href{https://github.com/rushhiii/Scriptable-iOSWidgets}{\emph{Source Code}}}{JavaScript $|$ Next.js $|$ REST \& GraphQL APIs}
+        \resumeItemListStart
+          \resumeItem{Built and maintain an open-source library of 16 Home Screen and Lock Screen widgets, with 80+ GitHub stars.}
+          \resumeItem{Integrated the GitHub GraphQL, OpenWeather and Notion APIs, with tokens kept in the iOS Keychain.}
+          \resumeItem{Cached each widget's last result so it still shows data offline, and built a docs site with a live playground.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+      \resumeProjectHeading
+        {\textbf{Viora} $|$ \href{https://viorastack.vercel.app}{\emph{Website}} $|$ \href{https://github.com/rushhiii/viora}{\emph{Source Code}}}{TypeScript $|$ React $|$ Next.js $|$ Tailwind CSS}
+        \resumeItemListStart
+          \resumeItem{Built 21 embeddable Notion widgets, including clocks, a calendar, a Pomodoro timer and a habit tracker.}
+          \resumeItem{Stored every widget setting in its URL, so users need no account and can edit a widget from its own link.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+      \resumeProjectHeading
+        {\textbf{KlyvantaDocs} $|$ \href{https://klyvanta-docs.vercel.app}{\emph{Website}} $|$ \href{https://github.com/rushhiii/klyvanta-docs}{\emph{Source Code}}}{TypeScript $|$ React $|$ Next.js}
+        \resumeItemListStart
+          \resumeItem{Built an open-source starter that turns a folder of Markdown into a searchable documentation site.}
+          \resumeItem{Designed four switchable themes, each light and dark, and an editor that previews the finished page.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+      \resumeProjectHeading
+        {\textbf{Marginalia} $|$ \href{https://rushis-confluence.vercel.app}{\emph{Website}}}{Python $|$ JavaScript $|$ Notion API}
+        \resumeItemListStart
+          \resumeItem{Wrote a Python pipeline that syncs a Notion archive to Markdown and generates a public reading site from it.}
+          \resumeItem{Added a private reader with full-text search and a submissions inbox, tested with pytest and Node's test runner.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+      \resumeProjectHeading
+        {\textbf{Bashfolio} $|$ \href{https://rushi-bashfolio.netlify.app}{\emph{Website}} $|$ \href{https://github.com/rushhiii/bashfolio}{\emph{Source Code}}}{JavaScript $|$ HTML $|$ CSS}
+        \resumeItemListStart
+          \resumeItem{Built a portfolio that works as a Unix shell, with tab completion, history, a small filesystem and eight themes.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+      \resumeProjectHeading
+        {\textbf{CyberEns\omacron{}} $|$ \href{https://cyberenso.vercel.app}{\emph{Website}} $|$ \href{https://github.com/rushhiii/cyberenso}{\emph{Source Code}}}{JavaScript $|$ SVG}
+        \resumeItemListStart
+          \resumeItem{Built a generative art tool that hashes a poem into sixty brushstrokes, in the browser, with SVG and PNG export.}
+        \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------AWARDS-----------
+\section{Awards}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Alberta Skills Competition}{May 2023}
+      {Web Development Competitor -- Representing McNally High School}{Edmonton, AB}
+        \resumeItemListStart
+            \resumeItem{Ranked 5\textsuperscript{th} in the provincial Web Development round, completing front-end design and responsive development tasks under timed conditions.}
+        \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+\end{document}
